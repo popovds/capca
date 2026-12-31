@@ -251,7 +251,7 @@
             .nav-links.active {
                 display: flex;
             }
-        }
+        }		
     </style>
 </head>
 <body>
@@ -282,7 +282,7 @@
             <div class="features-grid">
                 <div class="feature-card">
                     <h3 align="center"><img src="VG.jpg" alt="Веселина Генчева" width="230" height="300"></br>Веселина Генчева</h3>
-                    <p align="center">Психолог-консултант, психодрама асистснет, йога-инструктор</p>
+                    <p align="center">Психолог-консултант, психодрама асистент, йога-инструктор</p>
 					<p align="center">тел. 0888 338 800 (24/7) | Viber, WhatsApp</p>
 					<p align="center">Място на практиката: София, Online</p>
                 </div>
@@ -343,4 +343,19 @@
     <footer>
         <p>&copy; 2026 КАПКА. Всички права запазени.</p>
     </footer>
+	<script>
+		const menuToggle = document.getElementById('menuToggle');
+		const navLinks = document.getElementById('navLinks');
 
+		menuToggle.addEventListener('click', () => {
+			navLinks.classList.toggle('active');
+		});
+
+		document.querySelectorAll('.nav-links a').forEach(link => {
+			link.addEventListener('click', () => {
+				navLinks.classList.remove('active');
+			});
+		});
+	</script>
+</body>
+</html>
