@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Критико-автентичен подход за консултиране и анализ</title>
+	<link rel="icon" type="image/png" href="images/logo.png">
+    <style>
+        /* Основни стилове и променливи */
+        :root {
+            --bg-color: #ffffff;
+            --surface-color: #f8f9fa;
+            --text-main: #111827;
+            --text-muted: #6b7280;
+            --accent: #111827;
+            --accent-hover: #374151;
+            --border-color: #e5e7eb;
+            --radius: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Навигационна лента */
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--text-main);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-main);
+        }
+
+        /* Общи контейнери и секции */
+        section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Hero секция */
+        .hero {
+            text-align: center;
+            padding: 2rem 1.5rem 6rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.25rem, 5vw, 3.5rem);
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1.15;
+            margin-bottom: 1.25rem;
+            max-width: 750px;
+            margin-inline: auto;
+        }
+
+        .hero p {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            max-width: 580px;
+            margin: 0 auto 2.25rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: #ffffff;
+            padding: 0.875rem 1.75rem;
+            border-radius: var(--radius);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Предимства / Услуги */
+        .section-title {
+            text-align: center;
+            font-size: 1.875rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            letter-spacing: -0.5px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--surface-color);
+            padding: 2rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+        }
+
+        .feature-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Контактна форма */
+        .contact-wrapper {
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            font-family: inherit;
+            font-size: 1rem;
+            background: var(--bg-color);
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .form-status {
+            margin-top: 0.5rem;
+            font-size: 0.95rem;
+            color: #059669;
+            display: none;
+        }
+
+        /* Футър */
+        footer {
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Мобилна адаптивност */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--bg-color);
+                border-bottom: 1px solid var(--border-color);
+                padding: 1.5rem;
+                gap: 1rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Навигация -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">КАПКА | CAPCA.bg</a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Меню">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#">Начало</a></li>
+				<li><a href="#consultants">Психолог-консултанти</a></li>
+                <li><a href="#about">За КАПКА</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Начална секция (Hero) -->
+<main>
+    <!-- 1. Въведение и слоган -->
+    <section class="hero" style="text-align: center;">
+        <h1>Веселина Генчева</h1>
+        <p style="font-size: 1.2rem; font-weight: bold;">Психолог-консултант · Адвокат · Йога инструктор</p>
+        <p><img src="images/VG.jpg" alt="Веселина Генчева" width="230" height="300"></p>
+        
+        <div style="max-width: 650px; margin: 1.5rem auto; font-style: italic;">
+            <p><strong>Човекът в ситуацията</strong></p>
+            <p>Да се погледнеш, без да се съдиш.<br>
+            Да бъдеш близо, без да се разтваряш.<br>
+            Да знаеш кой си, когато ролята ти свърши.</p>
+        </div>
+
+        <div style="max-width: 750px; margin: 0 auto; color: var(--text-muted); font-size: 1.05rem;">
+            <p>Веселина Генчева е психолог-консултант, чиято практика обединява <strong>психологическото консултиране и психодрамата с телесния подход на йогата и дългогодишния ѝ опит като адвокат</strong>.</p>
+            <p>&nbsp;</p>
+            <p>Тя подкрепя хора в периоди на преход, житейски кризи, загуба или семейни конфликти, като разглежда човека цялостно — през неговите емоции, тяло и реалната житейска и правна среда, в която се намира.</p>
+        </div>
+    </section>
+
+    <!-- 2. Как работи (Съчетаване на подходите) -->
+    <section id="how-she-works">
+        <h2 class="section-title"><br>Как работи</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3 align="center">Психология и психодрама</h3>
+                <p>Основният фокус е разговорът без натиск и заучени фрази. Чрез психодрама и когнитивно-поведенчески методи тя помага на клиента да види проблема отвън, да преработи стари семейни модели и да възвърне усещането за собствена стойност.</p>
+            </div>
+            <div class="feature-card">
+                <h3 align="center">Йога и работа с тялото</h3>
+                <p>Натрупаният стрес и емоционалните кризи винаги се отразяват физически. Чрез дихателни техники и осъзнато движение йога практиките подпомагат успокояването на нервната система и връзката със собственото тяло.</p>
+            </div>
+            <div class="feature-card">
+                <h3 align="center">Познаване на правния терен</h3>
+                <p>Юридическият ѝ опит в семейното и наследственото право помага да разбира в дълбочина през какво минава човек по време на съдебни спорове или след загуба на близък. Правните съвети остават в рамките на адвокатската практика в отделни срещи.</p>
+            </div>
+        </div>
+
+        <div style="text-align: center; max-width: 650px; margin: 2rem auto; font-style: italic;">
+            <p>Всеки носи в себе си почвата, от която може да расте отново.<br>
+            Самонаблюдението е самолечение,<br>
+            когато има кой да го засвидетелства.</p>
+        </div>
+    </section>
+
+    <!-- 3. Образование и квалификации -->
+    <section id="education" style="text-align: center; max-width: 750px; margin: 0 auto;">
+        <h2 class="section-title" style="margin-bottom: 1.5rem;"><br>Образование и квалификации</h2>
+        <div style="text-align: left; color: var(--text-muted); font-size: 1.05rem;">
+            <p><strong>Психология и терапевтични школи:</strong></p>
+            <ul>
+                <li>Магистър по психологично консултиране</li>
+                <li>Обучение по психодрама и работа под супервизия</li>
+                <li>Специализации по приказкотерапия, ненасилствена комуникация и подкрепа при загуба и скръб</li>
+                <li>Социална работа с деца и семейства и стаж в терапевтична общност</li>
+                <li>Над 900 часа личен опит и групова динамика</li>
+            </ul>
+            <p>&nbsp;</p>
+            <p><strong>Право и телесни практики:</strong></p>
+            <ul>
+                <li>Магистър по право, вписан адвокат</li>
+                <li>Сертифициран инструктор по йога</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 4. Информация за контакт -->
+    <section id="contact" style="text-align: center; max-width: 750px; margin: 0 auto;">
+        <h2 class="section-title"><br>Контакт и записване</h2>
+        <div class="feature-card" style="margin-top: 1.5rem;">
+            <p align="center"><strong>Индивидуални срещи след предварително записване</strong></p>
+            <p align="center">Място на практиката: <strong>София и Онлайн</strong></p>
+            <p>&nbsp;</p>
+            <p align="center">Телефон: <strong>0888 338 800</strong> (Viber, WhatsApp)</p>
+            <p align="center">Имейл: <strong>veselina.gencheva@gmail.com</strong></p>
+            <p>&nbsp;</p>
+            <p align="center" style="font-size: 0.9rem; color: var(--text-muted);">
+                <em>Информацията на страницата има опознавателен характер и не замества индивидуална психологическа, медицинска или правна консултация.</em>
+            </p>
+        </div>
+    </section>
+</main>
+
+    <!-- Футър -->
+    <footer>
+        <p>&copy; 2026 КАПКА. Всички права запазени.</p>
+    </footer>
+	<script>
+		const menuToggle = document.getElementById('menuToggle');
+		const navLinks = document.getElementById('navLinks');
+
+		menuToggle.addEventListener('click', () => {
+			navLinks.classList.toggle('active');
+		});
+
+		document.querySelectorAll('.nav-links a').forEach(link => {
+			link.addEventListener('click', () => {
+				navLinks.classList.remove('active');
+			});
+		});
+	</script>
+</body>
+</html>
